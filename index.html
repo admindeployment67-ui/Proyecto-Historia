@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Durango en el tiempo: museo histórico digital sobre la vida, la economía y la Revolución en Durango.">
+  <meta name="theme-color" content="#27382f">
+  <title>Durango en el tiempo: museo histórico digital</title>
+  <link rel="icon" type="image/png" href="Escudo_Durango.png">
+  <style>
+    :root {
+      --pine: #27382f;
+      --pine-light: #52694f;
+      --cream: #f3eddf;
+      --white: #fffdf8;
+      --orange: #a84732;
+      --orange-light: #e5b29d;
+      --blue: #ded8c8;
+      --muted: #6d6a5e;
+      --rule: #d7cebc;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Trebuchet MS", Arial, sans-serif;
+      --page: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: #292b24;
+      font: 16px/1.7 var(--sans);
+    }
+    img { display: block; max-width: 100%; }
+    a { color: var(--orange); }
+    .page { width: min(var(--page), calc(100% - 64px)); margin-inline: auto; }
+    .skip { position: absolute; z-index: 20; top: 8px; left: 8px; padding: 8px 12px; transform: translateY(-150%); background: var(--pine); color: white; }
+    .skip:focus { transform: translateY(0); }
+
+    .masthead { position: relative; border: 0; border-bottom: 1px solid #c9bea9; background: var(--cream); box-shadow: none; }
+    .masthead .page { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 30px; padding-block: 18px 0; }
+    .masthead-top { display: contents; padding: 0; border: 0; letter-spacing: normal; }
+    .masthead-mark { display: flex; align-items: center; gap: 12px; color: var(--pine); font: 700 .85rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+    .masthead-mark img { width: 42px; height: 48px; object-fit: contain; }
+    .edition { color: var(--muted); font: italic .82rem/1.45 var(--serif); text-align: right; }
+    .masthead nav { grid-column: 1 / -1; display: flex; gap: 0; padding: 12px 0 0; border-top: 1px solid #d7cebc; }
+    .masthead nav a { padding: 11px 15px 13px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; color: var(--pine); font: 700 .67rem var(--sans); letter-spacing: .06em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
+    .masthead nav a:hover, .masthead nav a:focus-visible { border-bottom-color: var(--orange); background: transparent; color: var(--orange); }
+
+    main.page { display: flex; flex-direction: column; padding-bottom: 54px; }
+    main.page > .cover { order: 0; }
+    main.page > .dek { order: 1; }
+    main.page > #sabias { order: 2; }
+    main.page > section[id="1906"] { order: 3; }
+    main.page > #economia { order: 4; }
+    main.page > #revolucion { order: 5; }
+    main.page > #sociedad { order: 6; }
+    main.page > #preguntas { order: 7; }
+    .cover { display: grid; grid-template-columns: .92fr 1.08fr; min-height: 590px; gap: 0; margin-top: 34px; padding: 0; overflow: hidden; border: 0; border-radius: 0; background: var(--pine); box-shadow: 12px 12px 0 #c6b89e; }
+    .cover-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 590px; padding: clamp(36px, 6vw, 78px); background: var(--pine); color: var(--cream); }
+    .cover-kicker { color: #d8b27f; font: 700 .7rem var(--sans); letter-spacing: .19em; text-transform: uppercase; }
+    .cover h1 { margin: 21px 0 18px; color: var(--cream); font: 500 clamp(3.3rem, 6.6vw, 6.8rem)/.91 var(--serif); letter-spacing: -.065em; }
+    .cover h1 span { display: block; padding: 0; color: #d5a77c; font-style: italic; }
+    .cover-intro { max-width: 420px; margin: 0; color: #e0dfd3; font: 1rem/1.8 var(--sans); }
+    .cover-credits { display: flex; flex-direction: column; gap: 3px; margin: 22px 0 0; padding: 12px 0 12px 14px; border-left: 2px solid #d5a77c; color: #ece5d7; font-size: .75rem; line-height: 1.55; }
+    .cover-credits strong { margin-bottom: 2px; color: #d5a77c; font-size: .62rem; letter-spacing: .13em; text-transform: uppercase; }
+    .cover-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; padding: 11px 0; border: 0; border-bottom: 1px solid #d5a77c; border-radius: 0; background: transparent; color: #f1d0a6; font: 700 .72rem var(--sans); letter-spacing: .11em; text-decoration: none; text-transform: uppercase; }
+    .cover-link:hover, .cover-link:focus-visible { background: transparent; color: white; }
+    .cover-art { position: relative; min-height: 590px; margin: 0; overflow: hidden; border-radius: 0; background: #817456; }
+    .cover-art img { width: 100%; height: 100%; min-height: 590px; object-fit: cover; filter: sepia(.2) saturate(.78); }
+    .cover-art::after { position: absolute; inset: 45% 0 0; background: linear-gradient(0deg,#17221cd9,transparent); content: ""; }
+    .image-caption { position: absolute; z-index: 1; right: 24px; bottom: 20px; left: 24px; color: #fff9ec; font: italic .76rem var(--serif); }
+
+    .dek { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: center; margin: 46px 0 0; padding: 24px 0; border: 0; border-top: 1px solid #bfb49e; border-bottom: 1px solid #bfb49e; border-radius: 0; background: transparent; box-shadow: none; }
+    .dek strong { color: var(--orange); font: 700 .66rem var(--sans); letter-spacing: .15em; text-transform: uppercase; }
+    .dek p { margin: 0; color: var(--pine); font: italic 1.3rem/1.5 var(--serif); }
+    .did-you-know { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; margin-top: 30px; padding: 23px 26px; border-left: 5px solid #d5a77c; background: var(--pine); color: var(--cream); }
+    .did-you-know-copy { min-width: 0; }
+    .did-you-know-kicker { display: block; margin-bottom: 5px; color: #d5a77c; font-size: .65rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .fact-choice { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .fact-cards { min-width: 0; }
+    .fact-card { display: none; }
+    .fact-card p { margin: 0; color: var(--cream); font: 500 1.12rem/1.5 var(--serif); }
+    .next-fact { display: none; align-items: center; justify-content: center; min-width: 150px; padding: 10px 14px; border: 1px solid #d5a77c; color: #f1d0a6; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-align: center; text-transform: uppercase; cursor: pointer; }
+    .next-fact:hover { background: #ffffff12; color: white; }
+    #fact-1:checked ~ .fact-cards .fact-card:nth-child(1),
+    #fact-2:checked ~ .fact-cards .fact-card:nth-child(2),
+    #fact-3:checked ~ .fact-cards .fact-card:nth-child(3),
+    #fact-4:checked ~ .fact-cards .fact-card:nth-child(4) { display: block; }
+    #fact-1:checked ~ .fact-cards .fact-card:nth-child(1) .next-fact,
+    #fact-2:checked ~ .fact-cards .fact-card:nth-child(2) .next-fact,
+    #fact-3:checked ~ .fact-cards .fact-card:nth-child(3) .next-fact,
+    #fact-4:checked ~ .fact-cards .fact-card:nth-child(4) .next-fact { display: inline-flex; }
+    #fact-1:focus-visible ~ .fact-cards .fact-card:nth-child(1) .next-fact,
+    #fact-2:focus-visible ~ .fact-cards .fact-card:nth-child(2) .next-fact,
+    #fact-3:focus-visible ~ .fact-cards .fact-card:nth-child(3) .next-fact,
+    #fact-4:focus-visible ~ .fact-cards .fact-card:nth-child(4) .next-fact { outline: 3px solid #d5a77c; outline-offset: 3px; }
+    main section { margin-top: 82px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+    .section-head { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px 28px; align-items: start; margin-bottom: 34px; }
+    .section-kicker { grid-column: 1; width: fit-content; height: fit-content; margin: 5px 0 0; padding: 0; border-radius: 0; background: transparent; color: var(--orange); font: 700 .66rem var(--sans); letter-spacing: .15em; text-transform: uppercase; }
+    .section-head h2, .section-head .section-kicker + h2 { grid-column: 2; margin: 0; color: var(--pine); font: 500 clamp(2.4rem, 4.7vw, 4.8rem)/1.02 var(--serif); letter-spacing: -.045em; }
+    .section-head p { grid-column: 2; max-width: 720px; margin: 0; color: var(--muted); font-size: .88rem; }
+
+    .fact-band { display: grid; grid-template-columns: 155px 1fr; gap: 20px; align-items: center; margin: 0 0 28px; padding: 20px 24px; border: 1px solid #d2c4ac; border-left: 5px solid var(--orange); border-radius: 0; background: #e8dfce; }
+    .fact-band strong { color: var(--orange); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; }
+    .fact-band p { margin: 0; color: var(--pine); font: italic 1.28rem/1.45 var(--serif); }
+    .economy-catalog { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 24px; }
+    .economy-card { display: flex; flex-direction: column; grid-column: span 2; min-width: 0; overflow: hidden; border: 1px solid #d2c4ac; border-bottom: 3px solid var(--pine-light); border-radius: 0; background: var(--white); box-shadow: none; }
+    .economy-card:nth-child(4) { grid-column: 2 / span 2; }
+    .economy-card:nth-child(5) { grid-column: 4 / span 2; }
+    .economy-card img { width: 100%; height: 230px; object-fit: cover; filter: sepia(.12) saturate(.76); }
+    .economy-card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 18px 19px 21px; }
+    .economy-card-body small { color: var(--orange); font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .economy-card h3 { margin: 5px 0 7px; color: var(--pine); font: 500 1.75rem/1.15 var(--serif); }
+    .economy-card p { margin: 0; color: var(--muted); font-size: .8rem; }
+    .economy-card .economy-detail { margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--rule); color: #4e5048; font-size: .76rem; }
+    .source-note { margin: 20px 0 0; padding: 13px 17px; border: 0; border-left: 3px solid var(--orange); border-radius: 0; background: #e8dfce; color: var(--muted); font-size: .74rem; }
+
+    .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    .social-card { overflow: hidden; border: 0; border-radius: 0; background: var(--pine); color: var(--cream); }
+    .social-card img { width: 100%; height: 310px; object-fit: cover; filter: sepia(.15) saturate(.76); }
+    .social-copy { padding: 22px 25px 26px; }
+    .social-copy span { color: #d5a77c; font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .social-copy h3 { margin: 7px 0 9px; font: 500 1.8rem var(--serif); }
+    .social-copy p { margin: 0; color: #e2dfd3; font-size: .82rem; }
+    .social-caveat { margin-top: 20px; padding: 13px 17px; border-left: 3px solid var(--orange); background: #e8dfce; color: var(--muted); font-size: .78rem; }
+
+    .drought-feature { display: grid; grid-template-columns: .85fr 1.15fr; overflow: hidden; border: 0; border-radius: 0; background: #e5dccb; }
+    .drought-feature img { width: 100%; min-height: 100%; height: 100%; object-fit: cover; filter: sepia(.16) saturate(.78); }
+    .drought-copy { padding: clamp(25px, 4vw, 48px); }
+    .drought-copy h3 { margin: 10px 0 13px; color: var(--pine); font: 500 clamp(2rem, 3.5vw, 3.5rem)/1.05 var(--serif); letter-spacing: -.04em; }
+    .drought-copy p { color: var(--muted); font-size: .82rem; }
+    .cause-list { margin: 22px 0 0; padding: 0; list-style: none; counter-reset: cause; }
+    .cause-list li { position: relative; margin-top: 10px; padding: 12px 12px 12px 45px; border-top: 1px solid #c4b8a2; font-size: .78rem; counter-increment: cause; }
+    .cause-list li::before { position: absolute; top: 11px; left: 5px; color: var(--orange); font: 700 .75rem var(--sans); content: "0" counter(cause); }
+    .cause-list strong { display: block; margin-bottom: 2px; color: var(--pine); }
+
+    .chronology { border-top: 1px solid #bfb49e; }
+    .chronology details { display: block; margin: 0; padding: 18px 12px; border: 0; border-bottom: 1px solid #bfb49e; border-radius: 0; background: transparent; }
+    .chronology summary { display: flex; align-items: baseline; gap: 20px; cursor: pointer; list-style: none; }
+    .chronology summary::-webkit-details-marker { display: none; }
+    .chronology summary::after { flex: 0 0 auto; margin-left: auto; color: var(--orange); content: "+"; font-size: 1.2rem; }
+    .chronology details[open] summary::after { content: "−"; }
+    .chron-year { flex: 0 0 78px; color: var(--orange); font: 700 1rem var(--sans); }
+    .chron-title { color: var(--pine); font: 500 1.27rem/1.3 var(--serif); }
+    .chron-body { width: min(100% - 98px, 760px); margin: 13px 0 0 98px; color: var(--muted); font-size: .84rem; line-height: 1.7; }
+    .chronology-note { margin-top: 18px; padding: 13px 16px; background: #e8dfce; color: var(--muted); font-size: .74rem; }
+
+    .quiz-intro { max-width: 800px; margin: 0 0 25px; color: var(--muted); font-size: .83rem; }
+    .quiz-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: 100%; min-width: 0; }
+    .quiz-question { display: block; min-width: 0; min-inline-size: 0; margin: 0; padding: 21px; border: 1px solid #c8bea9; border-top: 3px solid var(--pine); background: var(--white); }
+    .quiz-question:nth-child(even) { background: var(--white); }
+    .quiz-number { display: block; width: fit-content; margin: 0 0 10px; padding: 4px 8px; background: var(--pine); color: var(--cream); font: 700 .7rem/1.4 var(--sans); letter-spacing: .1em; }
+    .quiz-question > div { min-width: 0; }
+    .quiz-question h3 { min-height: 3.2em; margin: 0; color: var(--pine); font: 500 1.16rem/1.4 var(--serif); overflow-wrap: anywhere; }
+    .quiz-answers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; margin-top: 15px; }
+    .quiz-answers input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .quiz-answers label { display: flex; align-items: flex-start; gap: 10px; width: 100%; min-width: 0; margin: 0; padding: 9px 11px; border: 1px solid #d7cebc; border-radius: 2px; color: #48483f; font-size: .8rem; line-height: 1.5; overflow-wrap: anywhere; cursor: pointer; }
+    .quiz-answers label::before { content: ""; flex: 0 0 16px; width: 16px; height: 16px; margin-top: 2px; border: 1px solid #8e8879; border-radius: 50%; background: var(--white); }
+    .quiz-answers label:hover { background: #e8dfce; }
+    .quiz-answers input:focus-visible + label { outline: 3px solid #be7759; outline-offset: 2px; }
+    .quiz-answers input:checked + label { border-color: #b8aa91; background: #e8dfce; color: var(--pine); font-weight: 700; }
+    .quiz-answers input:checked + label::before { border-color: var(--orange); box-shadow: inset 0 0 0 3px var(--white); background: var(--orange); }
+    .quiz-feedback { display: none; min-width: 0; margin: 3px 0 6px; padding: 11px 14px; border: 0; border-left: 3px solid var(--pine-light); border-radius: 0; background: #e1e8dc; color: var(--pine); font-size: .78rem; line-height: 1.55; overflow-wrap: anywhere; }
+    .quiz-feedback.is-correct { border-color: #52694f; background: #e1e8dc; }
+    .quiz-feedback.is-review { border-color: var(--orange); background: #f2e3d8; }
+    .quiz-question input[id$="-a"]:checked ~ .quiz-feedback[data-for="a"],
+    .quiz-question input[id$="-b"]:checked ~ .quiz-feedback[data-for="b"],
+    .quiz-question input[id$="-c"]:checked ~ .quiz-feedback[data-for="c"] { display: block; }
+    #answer-1-a:checked ~ .quiz-feedback[data-for="a"],
+    #answer-2-b:checked ~ .quiz-feedback[data-for="b"],
+    #answer-3-c:checked ~ .quiz-feedback[data-for="c"],
+    #answer-4-a:checked ~ .quiz-feedback[data-for="a"],
+    #answer-5-b:checked ~ .quiz-feedback[data-for="b"],
+    #answer-6-c:checked ~ .quiz-feedback[data-for="c"],
+    #answer-7-b:checked ~ .quiz-feedback[data-for="b"],
+    #answer-8-c:checked ~ .quiz-feedback[data-for="c"],
+    #answer-9-b:checked ~ .quiz-feedback[data-for="b"],
+    #answer-10-a:checked ~ .quiz-feedback[data-for="a"] { border-color: #52694f; background: #e1e8dc; }
+    .quiz-intro { max-width: 720px; margin: 0 0 24px; }
+    footer { border-top: 0; background: var(--pine); color: var(--cream); }
+    .footer-row { display: flex; flex-direction: column; align-items: center; gap: 5px; padding-block: 25px; color: var(--cream); font-size: .73rem; text-align: center; }
+    .footer-project { margin: 0; color: var(--cream); }
+    .footer-class { display: block; color: #d6cbb7; }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 36px, var(--page)); }
+      .masthead .page { grid-template-columns: 1fr; gap: 10px; }
+      .edition { text-align: left; }
+      .masthead nav { grid-column: 1; overflow-x: auto; }
+      .cover { grid-template-columns: 1fr; min-height: 0; margin-top: 24px; box-shadow: 7px 7px 0 #c6b89e; }
+      .cover-copy { min-height: 0; padding: 42px 32px; }
+      .cover-art, .cover-art img { min-height: 340px; height: 340px; }
+      .dek { grid-template-columns: 1fr; gap: 7px; margin-top: 35px; }
+      .did-you-know { grid-template-columns: 1fr; gap: 14px; padding: 20px; }
+      .next-fact { width: fit-content; }
+      main section { margin-top: 62px; }
+      .section-head { grid-template-columns: 1fr; gap: 10px; }
+      .section-head h2, .section-head p, .section-head .section-kicker + h2 { grid-column: 1; }
+      .section-head p { margin: 0; }
+      .economy-catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .economy-card:nth-child(4), .economy-card:nth-child(5) { grid-column: auto; justify-self: stretch; width: 100%; }
+      .economy-card { grid-column: span 1; }
+      .economy-card:nth-child(4) { grid-column: 1; }
+      .economy-card:nth-child(5) { grid-column: 2; }
+      .economy-card img { height: 190px; }
+      .social-grid { grid-template-columns: 1fr; }
+      .drought-feature { grid-template-columns: 1fr; }
+      .drought-feature img { min-height: 280px; height: 280px; }
+      .quiz-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .page { width: calc(100% - 28px); }
+      .masthead-mark { font-size: .72rem; }
+      .masthead-mark img { width: 34px; height: 40px; }
+      .masthead nav { gap: 0; }
+      .masthead nav a { padding: 10px 11px 12px; font-size: .61rem; }
+      .cover-copy { padding: 34px 24px; }
+      .cover h1 { font-size: clamp(3.05rem, 16vw, 4.7rem); }
+      .cover-art, .cover-art img { min-height: 270px; height: 270px; }
+      .dek p { font-size: 1.12rem; }
+      main section { margin-top: 52px; }
+      .section-head h2, .section-head .section-kicker + h2 { font-size: clamp(2.15rem, 11vw, 3.1rem); }
+      .fact-band { grid-template-columns: 1fr; gap: 6px; }
+      .fact-band p { font-size: 1.1rem; }
+      .economy-catalog, .social-grid { grid-template-columns: 1fr; }
+      .economy-card, .economy-card:nth-of-type(4), .economy-card:nth-of-type(5) { grid-column: 1; }
+      .economy-card img { height: 220px; }
+      .chronology summary { gap: 10px; }
+      .chron-year { flex-basis: 54px; font-size: .86rem; }
+      .chron-title { font-size: 1.05rem; }
+      .chron-body { width: calc(100% - 64px); margin-left: 64px; }
+      .quiz-question { grid-template-columns: 31px minmax(0, 1fr); gap: 0 9px; padding: 17px 12px; }
+      .quiz-question h3 { font-size: 1.04rem; }
+      .quiz-answers label { padding: 9px 8px; font-size: .76rem; }
+      .quiz-question h3 { min-height: 0; }
+    }
+    @media (max-width: 560px) {
+      .economy-catalog { grid-template-columns: 1fr; }
+      .economy-card, .economy-card:nth-child(4), .economy-card:nth-child(5) { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="masthead">
+    <div class="page">
+      <div class="masthead-top">
+        <div class="masthead-mark"><img src="Escudo_Durango.png" alt=""> Museo histórico digital · Durango</div>
+        <div class="edition">Del Porfiriato a la Revolución<br>1876—1915 · Proyecto de Historia</div>
+      </div>
+      <nav aria-label="Recorrido por el museo">
+        <a href="#paisaje">Inicio</a>
+        <a href="#sabias">¿Lo sabías?</a>
+        <a href="#1906">La crisis</a>
+        <a href="#economia">El territorio</a>
+        <a href="#revolucion">Revolución</a>
+        <a href="#sociedad">Vida rural</a>
+        <a href="#preguntas">Repaso</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="page">
+    <section class="cover" id="paisaje" aria-labelledby="cover-title">
+      <div class="cover-copy">
+        <span class="cover-kicker">Un recorrido por la historia regional · 1876—1915</span>
+        <h1 id="cover-title">Durango en el tiempo:<span>museo histórico digital</span></h1>
+        <p class="cover-intro">Un viaje por los paisajes, las formas de trabajo y los movimientos que cambiaron la vida de Durango entre el gobierno de Díaz y la Revolución.</p>
+        <div class="cover-credits" aria-label="Creado por">
+          <strong>Creado por</strong>
+          <span>Ximena Gonzalez Gomez</span>
+          <span>Frida Georgina Hernandez Becerril</span>
+        </div>
+        <a class="cover-link" href="#1906">Comenzar el recorrido ↓</a>
+      </div>
+      <figure class="cover-art">
+        <img src="https://media.foodandtravel.mx/wp-content/uploads/2018/10/visitar_Durango_destacada_final.jpg" alt="Durango en el tiempo">
+        <figcaption class="image-caption">Centro de Durango · imagen ilustrativa</figcaption>
+      </figure>
+    </section>
+
+    <div class="dek">
+      <strong>Una pregunta para el recorrido</strong>
+      <p>¿De qué manera se cruzaron el clima, los recursos, las relaciones de trabajo y la lucha por el poder en la historia de Durango?</p>
+    </div>
+
+    <aside class="did-you-know" id="sabias" aria-label="Dato histórico">
+      <div class="did-you-know-copy">
+        <span class="did-you-know-kicker">¿Lo sabías?</span>
+        <input class="fact-choice" type="radio" name="historical-fact" id="fact-1" checked aria-label="Dato histórico 1">
+        <input class="fact-choice" type="radio" name="historical-fact" id="fact-2" aria-label="Dato histórico 2">
+        <input class="fact-choice" type="radio" name="historical-fact" id="fact-3" aria-label="Dato histórico 3">
+        <input class="fact-choice" type="radio" name="historical-fact" id="fact-4" aria-label="Dato histórico 4">
+        <div class="fact-cards" aria-live="polite">
+          <div class="fact-card">
+            <p>La Sierra Madre Occidental atraviesa Durango y ayuda a explicar la presencia de bosques, madera y comunidades serranas.</p>
+            <label class="next-fact" for="fact-2">Siguiente dato <span aria-hidden="true">→</span></label>
+          </div>
+          <div class="fact-card">
+            <p>El algodón necesitaba más que tierra para sembrarse: el agua, los caminos y el acceso a los mercados también influían en su producción.</p>
+            <label class="next-fact" for="fact-3">Siguiente dato <span aria-hidden="true">→</span></label>
+          </div>
+          <div class="fact-card">
+            <p>Aquiles Serdán participó en el movimiento maderista en Puebla; su historia forma parte de un proceso revolucionario que se extendió por varias regiones.</p>
+            <label class="next-fact" for="fact-4">Siguiente dato <span aria-hidden="true">→</span></label>
+          </div>
+          <div class="fact-card">
+            <p>La Batalla de Celaya ocurrió en Guanajuato en 1915, cuando se enfrentaron las fuerzas de Álvaro Obregón y Francisco Villa.</p>
+            <label class="next-fact" for="fact-1">Volver al primer dato <span aria-hidden="true">↻</span></label>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section aria-labelledby="economia-title" id="economia">
+      <header class="section-head">
+        <span class="section-kicker">Estación 02 · Territorio y trabajo</span>
+        <h2 id="economia-title">Lo que daba la tierra</h2>
+        <p>Sierras, llanuras y valles ofrecían distintas posibilidades. Recorre estas actividades para observar cómo el entorno y las decisiones humanas moldeaban la economía.</p>
+      </header>
+
+      <div class="fact-band">
+        <strong>Idea para observar</strong>
+        <p>Los recursos podían generar riqueza, aunque su control y sus frutos no llegaban a todos por igual.</p>
+      </div>
+
+      <div class="economy-catalog">
+        <article class="economy-card category-grazing">
+          <img src="https://bloglatam.jacto.com/wp-content/uploads/2022/07/tipos-de-ganaderia.jpeg" alt="Ganado en un campo abierto" loading="lazy">
+          <div class="economy-card-body">
+            <small>Valles y llanuras · Cría</small><h3>Ganadería</h3>
+            <p>El ganado dependía de pastizales, agua y rutas para trasladar animales y productos.</p>
+            <p class="economy-detail">La cantidad de pasto y agua cambiaba de una zona a otra y según la temporada. Por eso la cría de animales no tenía las mismas condiciones en todos los paisajes del estado.</p>
+          </div>
+        </article>
+        <article class="economy-card category-mining">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Handcars%2C_Kongensgruve_%28112-1269_IMG%29.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original" alt="Interior rocoso de una mina" loading="lazy">
+          <div class="economy-card-body">
+            <small>Montañas · Extracción</small><h3>Minería</h3>
+            <p>La plata y otros minerales conectaban los centros mineros con redes de intercambio más extensas.</p>
+            <p class="economy-detail">La inversión, las herramientas y el transporte influían en la extracción y venta de minerales. El crecimiento de la minería no garantizaba beneficios ni condiciones laborales iguales para todas las personas.</p>
+          </div>
+        </article>
+        <article class="economy-card category-forest">
+          <img src="https://www.fundacionaquae.org/wp-content/uploads/2020/02/bosques-sostenibles3-1-1024x682.jpg" alt="Bosque de coníferas en la sierra" loading="lazy">
+          <div class="economy-card-body">
+            <small>Sierra Madre · Aprovechamiento</small><h3>Bosques</h3>
+            <p>La sierra aportaba madera y otros productos utilizados por las poblaciones cercanas.</p>
+            <p class="economy-detail">La distancia y los caminos determinaban cómo se transportaban los productos forestales. El acceso a estos recursos fue diferente entre comunidades y cambió con el paso del tiempo.</p>
+          </div>
+        </article>
+        <article class="economy-card category-cotton">
+          <img src="https://i.pinimg.com/originals/80/db/5b/80db5b54cbd4c4fed6f69616b82f148d.jpg" alt="Plantas de algodón en una parcela" loading="lazy">
+          <div class="economy-card-body">
+            <small>Valles · Cultivo comercial</small><h3>Algodón</h3>
+            <p>El algodón requería agua y organización agrícola, y abastecía circuitos relacionados con los textiles.</p>
+            <p class="economy-detail">El cultivo requería agua y medios para llevar la cosecha a otros lugares. Su peso en la economía dependía de las condiciones de cada valle y de la época.</p>
+          </div>
+        </article>
+        <article class="economy-card category-estate">
+          <img src="https://www.mexicodestinos.com/blog/wp-content/uploads/2016/09/Hacienda-Acamilpa-1.jpg" alt="Arquitectura de una hacienda, imagen ilustrativa" loading="lazy">
+          <div class="economy-card-body">
+            <small>Campo · Propiedad y producción</small><h3>Haciendas</h3>
+            <p>Santa Catalina del Álamo, Ocuila y El Casco permiten explorar distintas historias rurales.</p>
+            <p class="economy-detail">Las haciendas combinaban tierras, agua e instalaciones para distintas labores. Santa Catalina del Álamo, Ocuila y El Casco tuvieron trayectorias propias y conviene estudiarlas por separado.</p>
+          </div>
+        </article>
+      </div>
+      <p class="source-note">Las imágenes ambientan el recorrido, pero no son registros visuales directos de todas las actividades descritas. Cada paisaje y forma de producción tuvo sus propias condiciones.</p>
+    </section>
+
+    <section id="sociedad" aria-labelledby="sociedad-title">
+      <header class="section-head">
+        <span class="section-kicker">Estación 04 · Vida rural</span>
+        <h2 id="sociedad-title">Distintas posiciones en el campo</h2>
+        <p>La hacienda era también un espacio de relaciones desiguales. Estas escenas contrastan responsabilidades y necesidades sin pretender representar todas las experiencias.</p>
+      </header>
+      <div class="social-grid">
+        <article class="social-card">
+          <img src="https://www.calkini.net/corazondeahcanul/numero19/elhacendadodelterror.jpg" alt="Campos y arboleda al atardecer" loading="lazy">
+          <div class="social-copy">
+            <span>Tierra · Organización</span>
+            <h3>Hacendados</h3>
+            <p>Quienes poseían grandes extensiones decidían cómo organizar cultivos, ganado y recursos. Los resultados dependían del agua, la mano de obra y la conexión con los mercados.</p>
+          </div>
+        </article>
+        <article class="social-card">
+          <img src="https://i.pinimg.com/736x/7c/42/60/7c42605b06f3e67d1f7b448198aa5804.jpg" alt="Paisaje agrícola y campos abiertos" loading="lazy">
+          <div class="social-copy">
+            <span>Jornal · Comunidad</span>
+            <h3>Trabajadores</h3>
+            <p>Para muchas familias, el trabajo asalariado se combinaba con la búsqueda de tierra, agua y crédito. En ciertos contextos, las deudas limitaban sus opciones.</p>
+          </div>
+        </article>
+      </div>
+      <p class="social-caveat"><strong>Observa el contraste:</strong> la propiedad daba capacidad de decisión; quienes dependían del jornal contaban con menos control sobre los recursos. Las circunstancias variaban de una comunidad a otra.</p>
+    </section>
+
+    <section id="1906" aria-labelledby="crisis-title">
+      <header class="section-head">
+        <span class="section-kicker">Estación 01 · Año 1906</span>
+        <h2 id="crisis-title">Cuando faltó la lluvia</h2>
+        <p>El relato sitúa una sequía y dificultades para conseguir alimentos. La cadena siguiente ayuda a pensar sus efectos, sin suponer que todas las localidades vivieron la misma situación.</p>
+      </header>
+      <div class="drought-feature">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7jwtNfGTpZFtSxAFT59KEncnDBOVgwzrKMbqrTI2kb0hCGxReC_otCiZv&s=10" alt="Campos afectados por una temporada de sequía, imagen ilustrativa" loading="lazy">
+        <div class="drought-copy">
+          <span class="section-kicker">El impacto de una sequía</span>
+          <h3>El agua conectaba el campo con la mesa.</h3>
+          <p>Con menos lluvia, disminuía el agua para cultivos y animales. Las consecuencias dependían de las reservas, el transporte y las condiciones de cada comunidad.</p>
+          <ol class="cause-list">
+            <li><strong>Menos precipitación</strong>La escasez de lluvia reducía el agua disponible para la producción y el consumo.</li>
+            <li><strong>Cosechas bajo presión</strong>El campo podía producir menos; la gravedad dependía del clima y los recursos de cada zona.</li>
+            <li><strong>Alimentos más difíciles de conseguir</strong>Una oferta menor podía afectar el abasto y el gasto de las familias.</li>
+            <li><strong>Tensiones acumuladas</strong>La carestía podía agravar problemas existentes, pero no basta para explicar por sí sola la Revolución.</li>
+          </ol>
+        </div>
+      </div>
+      <p class="source-note">Esta secuencia representa posibles vínculos entre clima, producción y abasto; no significa que cada efecto ocurriera del mismo modo en todo Durango.</p>
+    </section>
+
+    <section id="revolucion" aria-labelledby="revolucion-title">
+      <header class="section-head">
+        <span class="section-kicker">Estación 03 · 1876—1915</span>
+        <h2 id="revolucion-title">Años de ruptura y transformación</h2>
+        <p>Abre cada fecha para seguir cambios de gobierno, levantamientos y enfrentamientos que marcaron el periodo.</p>
+      </header>
+      <div class="chronology">
+        <details>
+          <summary><span class="chron-year">1876</span><span class="chron-title">Comienza el largo ciclo porfirista</span></summary>
+          <p class="chron-body">La rebelión del Plan de Tuxtepec abrió paso al gobierno de Porfirio Díaz. En las décadas siguientes crecieron ciertas actividades económicas, mientras el poder político se concentraba y aumentaban las demandas de participación.</p>
+        </details>
+        <details>
+          <summary><span class="chron-year">1906</span><span class="chron-title">Un año de presión sobre el campo</span></summary>
+          <p class="chron-body">El relato sobre Durango recuerda una temporada seca y problemas para abastecerse de alimentos. El impacto habría variado según la disponibilidad de agua, las cosechas y los recursos de cada comunidad.</p>
+        </details>
+        <details>
+          <summary><span class="chron-year">1910</span><span class="chron-title">Se extiende el llamado a levantarse</span></summary>
+          <p class="chron-body">Desde San Antonio, Texas, Francisco I. Madero difundió el Plan de San Luis, que convocaba a desconocer la reelección de Díaz. En Puebla, Aquiles Serdán y su familia se prepararon para respaldar el movimiento.</p>
+        </details>
+        <details>
+          <summary><span class="chron-year">1911</span><span class="chron-title">Cambio de gobierno, demandas pendientes</span></summary>
+          <p class="chron-body">Porfirio Díaz dejó la presidencia y Madero asumió el cargo meses después. La transición no resolvió de inmediato las peticiones sociales y agrarias que habían alimentado la rebelión.</p>
+        </details>
+        <details>
+          <summary><span class="chron-year">1912</span><span class="chron-title">Orozco rompe con Madero</span></summary>
+          <p class="chron-body">Pascual Orozco encabezó una sublevación contra el gobierno maderista y dio a conocer el Plan de la Empacadora. El episodio reflejó desacuerdos entre quienes antes habían combatido al porfiriato.</p>
+        </details>
+        <details>
+          <summary><span class="chron-year">1913</span><span class="chron-title">La lucha alcanza la capital duranguense</span></summary>
+          <p class="chron-body">Después del golpe de Estado y la muerte de Madero, Victoriano Huerta ocupó la presidencia. El relato regional sitúa en junio la entrada de fuerzas revolucionarias a la ciudad de Durango.</p>
+        </details>
+        <details>
+          <summary><span class="chron-year">1914</span><span class="chron-title">Villa y la División del Norte</span></summary>
+          <p class="chron-body">Francisco Villa dirigió una fuerza decisiva en el norte del país. Ese año, las diferencias entre los grupos revolucionarios se hicieron evidentes en la Convención de Aguascalientes.</p>
+        </details>
+        <details>
+          <summary><span class="chron-year">1915</span><span class="chron-title">Celaya y las disputas entre facciones</span></summary>
+          <p class="chron-body">En abril, las fuerzas de Villa y Álvaro Obregón combatieron en Celaya, Guanajuato. En Durango, el general Gabriel Gavira estuvo ligado a tareas de gobierno y a iniciativas de cambio urbano durante esos años.</p>
+        </details>
+      </div>
+      <p class="chronology-note">La cronología combina procesos nacionales y referencias duranguenses. Aquiles Serdán actuó en Puebla y los combates de Celaya tuvieron lugar en Guanajuato; las imágenes son ilustrativas.</p>
+    </section>
+
+    <section id="preguntas" aria-labelledby="quiz-title">
+      <header class="section-head">
+        <span class="section-kicker">Estación 05 · Repaso</span>
+        <h2 id="quiz-title">¿Qué recuerdas del recorrido?</h2>
+        <p class="quiz-intro">Elige una opción en cada tarjeta. Al responder, aparecerá una breve explicación para ayudarte a repasar.</p>
+      </header>
+      <div class="quiz-list">
+        <fieldset class="quiz-question">
+          <legend class="quiz-number">01</legend><div>
+            <h3>¿Qué necesitaba el cultivo comercial de algodón en Durango?</h3>
+            <div class="quiz-answers">
+              <input type="radio" name="question-1" id="answer-1-a"><label for="answer-1-a">Agua y medios para trasladar la cosecha</label>
+              <input type="radio" name="question-1" id="answer-1-b"><label for="answer-1-b">Puertos marítimos y arrecifes</label>
+              <input type="radio" name="question-1" id="answer-1-c"><label for="answer-1-c">Clima frío de alta montaña durante todo el año</label>
+              <p class="quiz-feedback is-correct" data-for="a">Así es. El algodón requería agua y organización para mover la producción hacia los mercados.</p>
+              <p class="quiz-feedback is-review" data-for="b">Durango no tiene litoral; el transporte de la cosecha dependía de rutas terrestres.</p>
+              <p class="quiz-feedback is-review" data-for="c">Las condiciones de los valles agrícolas, especialmente el acceso al agua, eran más relevantes para el cultivo.</p>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-question">
+          <legend class="quiz-number">02</legend><div>
+            <h3>¿Qué proponía Madero en el Plan de San Luis?</h3>
+            <div class="quiz-answers">
+              <input type="radio" name="question-2" id="answer-2-a"><label for="answer-2-a">Preparar las batallas de Celaya</label>
+              <input type="radio" name="question-2" id="answer-2-b"><label for="answer-2-b">Desconocer la reelección y convocar a una rebelión</label>
+              <input type="radio" name="question-2" id="answer-2-c"><label for="answer-2-c">Crear la División del Norte</label>
+              <p class="quiz-feedback is-review" data-for="a">Los enfrentamientos de Celaya ocurrieron en 1915, varios años después de la publicación del plan.</p>
+              <p class="quiz-feedback is-correct" data-for="b">Correcto. Madero llamó a oponerse a la reelección de Díaz y a iniciar el levantamiento.</p>
+              <p class="quiz-feedback is-review" data-for="c">La División del Norte se organizó durante la Revolución y quedó bajo el mando de Villa.</p>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-question">
+          <legend class="quiz-number">03</legend><div>
+            <h3>¿Qué contraste podía existir entre dueños de haciendas y peones?</h3>
+            <div class="quiz-answers">
+              <input type="radio" name="question-3" id="answer-3-a"><label for="answer-3-a">Contaban con las mismas tierras y autoridad</label>
+              <input type="radio" name="question-3" id="answer-3-b"><label for="answer-3-b">Los peones eran dueños de las grandes propiedades</label>
+              <input type="radio" name="question-3" id="answer-3-c"><label for="answer-3-c">La propiedad y la capacidad de decidir estaban desigualmente repartidas</label>
+              <p class="quiz-feedback is-review" data-for="a">El acceso a la tierra y a las decisiones podía ser muy distinto entre ambos grupos.</p>
+              <p class="quiz-feedback is-review" data-for="b">Los jornaleros trabajaban en las propiedades; no eran dueños de las haciendas por ese hecho.</p>
+              <p class="quiz-feedback is-correct" data-for="c">Exacto. La concentración de la propiedad contrastaba con la dependencia de quienes vivían de su trabajo.</p>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-question">
+          <legend class="quiz-number">04</legend><div>
+            <h3>¿Qué consecuencia se asocia con la sequía de 1906?</h3>
+            <div class="quiz-answers">
+              <input type="radio" name="question-4" id="answer-4-a"><label for="answer-4-a">Menor producción y obstáculos para conseguir alimentos</label>
+              <input type="radio" name="question-4" id="answer-4-b"><label for="answer-4-b">La entrada de Villa en Durango</label>
+              <input type="radio" name="question-4" id="answer-4-c"><label for="answer-4-c">Los combates de Celaya</label>
+              <p class="quiz-feedback is-correct" data-for="a">Bien. La falta de lluvia podía reducir cosechas y complicar el abasto de alimentos.</p>
+              <p class="quiz-feedback is-review" data-for="b">La toma revolucionaria de Durango se ubica en 1913, no en 1906.</p>
+              <p class="quiz-feedback is-review" data-for="c">Celaya fue escenario de batallas en 1915.</p>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-question">
+          <legend class="quiz-number">05</legend><div>
+            <h3>¿Desde qué ciudad difundió Madero el Plan de San Luis?</h3>
+            <div class="quiz-answers">
+              <input type="radio" name="question-5" id="answer-5-a"><label for="answer-5-a">Durango</label>
+              <input type="radio" name="question-5" id="answer-5-b"><label for="answer-5-b">San Antonio, Texas</label>
+              <input type="radio" name="question-5" id="answer-5-c"><label for="answer-5-c">Celaya, Guanajuato</label>
+              <p class="quiz-feedback is-review" data-for="a">Madero no se encontraba en Durango cuando hizo público su llamado.</p>
+              <p class="quiz-feedback is-correct" data-for="b">Así es. Madero se estableció en San Antonio, Texas, y desde allí promovió el plan.</p>
+              <p class="quiz-feedback is-review" data-for="c">Celaya se relaciona con los enfrentamientos entre Villa y Obregón, ocurridos en 1915.</p>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-question">
+          <legend class="quiz-number">06</legend><div>
+            <h3>¿Qué personaje estuvo al frente de la División del Norte?</h3>
+            <div class="quiz-answers">
+              <input type="radio" name="question-6" id="answer-6-a"><label for="answer-6-a">Pascual Orozco</label>
+              <input type="radio" name="question-6" id="answer-6-b"><label for="answer-6-b">Aquiles Serdán</label>
+              <input type="radio" name="question-6" id="answer-6-c"><label for="answer-6-c">Francisco Villa</label>
+              <p class="quiz-feedback is-review" data-for="a">Orozco participó en la Revolución, aunque su ruptura con Madero ocurrió en 1912.</p>
+              <p class="quiz-feedback is-review" data-for="b">Aquiles Serdán apoyó el movimiento maderista en Puebla.</p>
+              <p class="quiz-feedback is-correct" data-for="c">Correcto. Francisco Villa fue el principal jefe de esa fuerza revolucionaria.</p>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-question">
+          <legend class="quiz-number">07</legend><div>
+            <h3>¿En qué estado se libraron los combates de Celaya?</h3>
+            <div class="quiz-answers">
+              <input type="radio" name="question-7" id="answer-7-a"><label for="answer-7-a">Durango</label>
+              <input type="radio" name="question-7" id="answer-7-b"><label for="answer-7-b">Guanajuato</label>
+              <input type="radio" name="question-7" id="answer-7-c"><label for="answer-7-c">Puebla</label>
+              <p class="quiz-feedback is-review" data-for="a">Durango vivió sus propios episodios revolucionarios, pero Celaya pertenece a otro estado.</p>
+              <p class="quiz-feedback is-correct" data-for="b">Así es. En Guanajuato se enfrentaron las fuerzas de Álvaro Obregón y Francisco Villa.</p>
+              <p class="quiz-feedback is-review" data-for="c">Puebla se relaciona con las actividades de Aquiles Serdán en 1910.</p>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-question">
+          <legend class="quiz-number">08</legend><div>
+            <h3>¿Quién se levantó contra el gobierno maderista en 1912?</h3>
+            <div class="quiz-answers">
+              <input type="radio" name="question-8" id="answer-8-a"><label for="answer-8-a">Gabriel Gavira</label>
+              <input type="radio" name="question-8" id="answer-8-b"><label for="answer-8-b">Álvaro Obregón</label>
+              <input type="radio" name="question-8" id="answer-8-c"><label for="answer-8-c">Pascual Orozco</label>
+              <p class="quiz-feedback is-review" data-for="a">En este recorrido, Gavira aparece ligado a la administración de Durango, no a esa rebelión.</p>
+              <p class="quiz-feedback is-review" data-for="b">Obregón es conocido aquí por su enfrentamiento con Villa en Celaya, en 1915.</p>
+              <p class="quiz-feedback is-correct" data-for="c">Correcto. Pascual Orozco rompió con Madero y proclamó el Plan de la Empacadora.</p>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-question">
+          <legend class="quiz-number">09</legend><div>
+            <h3>¿Por qué una sequía podía afectar de manera distinta a cada localidad?</h3>
+            <div class="quiz-answers">
+              <input type="radio" name="question-9" id="answer-9-a"><label for="answer-9-a">Todas tenían el mismo acceso al agua y a las reservas</label>
+              <input type="radio" name="question-9" id="answer-9-b"><label for="answer-9-b">La infraestructura y los recursos disponibles eran diferentes</label>
+              <input type="radio" name="question-9" id="answer-9-c"><label for="answer-9-c">Una sequía explica por completo el inicio de la Revolución</label>
+              <p class="quiz-feedback is-review" data-for="a">El acceso al agua y a los alimentos almacenados variaba entre comunidades.</p>
+              <p class="quiz-feedback is-correct" data-for="b">Correcto. Caminos, reservas y formas de producción podían cambiar el impacto local.</p>
+              <p class="quiz-feedback is-review" data-for="c">La Revolución tuvo causas diversas; no puede atribuirse a un solo fenómeno.</p>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-question">
+          <legend class="quiz-number">10</legend><div>
+            <h3>¿Qué acontecimiento de 1913 se relaciona con la ciudad de Durango?</h3>
+            <div class="quiz-answers">
+              <input type="radio" name="question-10" id="answer-10-a"><label for="answer-10-a">La entrada de fuerzas revolucionarias a la capital estatal</label>
+              <input type="radio" name="question-10" id="answer-10-b"><label for="answer-10-b">La rebelión de Orozco contra Madero</label>
+              <input type="radio" name="question-10" id="answer-10-c"><label for="answer-10-c">Los combates de Celaya entre Villa y Obregón</label>
+              <p class="quiz-feedback is-correct" data-for="a">Correcto. La cronología del recorrido sitúa la entrada revolucionaria a Durango en junio de 1913.</p>
+              <p class="quiz-feedback is-review" data-for="b">La sublevación de Pascual Orozco contra Madero ocurrió en 1912.</p>
+              <p class="quiz-feedback is-review" data-for="c">Los enfrentamientos de Celaya ocurrieron en 1915, en el estado de Guanajuato.</p>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page footer-row">
+      <p class="footer-project">Durango en el tiempo · Historia regional <span class="footer-class">5.º B · Programación</span></p>
+    </div>
+  </footer>
+</body>
+</html>
